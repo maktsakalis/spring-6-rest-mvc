@@ -1,0 +1,18 @@
+package com.example.spring_6_rest_mvc.service;
+
+import com.example.spring_6_rest_mvc.model.BeerDTO;
+import java.util.List;
+import java.util.UUID;
+
+public interface BeerService {
+
+  List<BeerDTO> listBeers();
+
+  BeerDTO getBeerById(UUID id);
+
+  BeerDTO saveNewBeer(BeerDTO beerDTO);
+
+  void updateBeerById(UUID beerId, BeerDTO beerDTO);
+
+  void deleteById(UUID beerId);
+}
