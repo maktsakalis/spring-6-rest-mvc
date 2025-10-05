@@ -46,15 +46,9 @@ class CustomerDTOControllerTest {
   @Autowired
   ObjectMapper objectMapper;
 
-  @Autowired
-  CustomerMapper customerMapper;
-
-  @Autowired
-  CustomerRepository customerRepository;
-
   @BeforeEach
   void setUp() {
-    customerServiceImpl = new CustomerServiceImpl(customerMapper, customerRepository);
+    customerServiceImpl = new CustomerServiceImpl();
   }
 
   @Test

@@ -15,9 +15,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.example.spring_6_rest_mvc.exception.NotFoundException;
-import com.example.spring_6_rest_mvc.mappers.BeerMapper;
 import com.example.spring_6_rest_mvc.model.BeerDTO;
-import com.example.spring_6_rest_mvc.repositories.BeerRepository;
 import com.example.spring_6_rest_mvc.service.BeerService;
 import com.example.spring_6_rest_mvc.service.BeerServiceImpl;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -28,13 +26,11 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-@SpringBootTest
-//@WebMvcTest(BeerController.class)
+@WebMvcTest(BeerController.class)
 class BeerDTOControllerTest {
 
   public static final String BEER_PATH = "/api/v1/beer";
@@ -57,16 +53,9 @@ class BeerDTOControllerTest {
   @Captor
   ArgumentCaptor<BeerDTO> beerArgumentCaptor;
 
-  @Autowired
-  BeerRepository beerRepository;
-
-  @Autowired
-  BeerMapper beerMapper;
-
-
   @BeforeEach
   void setUp() {
-    beerServiceImpl = new BeerServiceImpl(beerRepository, beerMapper);
+    beerServiceImpl = new BeerServiceImpl();
   }
 
 

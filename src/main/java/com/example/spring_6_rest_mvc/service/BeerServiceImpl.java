@@ -1,67 +1,99 @@
 package com.example.spring_6_rest_mvc.service;
 
-import com.example.spring_6_rest_mvc.entities.Beer;
-import com.example.spring_6_rest_mvc.mappers.BeerMapper;
 import com.example.spring_6_rest_mvc.model.BeerDTO;
-import com.example.spring_6_rest_mvc.repositories.BeerRepository;
+import com.example.spring_6_rest_mvc.model.BeerStyle;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Optional;
-import java.util.OptionalInt;
+import java.util.Map;
 import java.util.UUID;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 @Slf4j
 @Service
-@RequiredArgsConstructor
 public class BeerServiceImpl implements BeerService {
 
-  private final BeerRepository beerRepository;
-  private final BeerMapper beerMapper;
+  private Map<UUID, BeerDTO> beerMap;
 
+  public BeerServiceImpl() {
+    this.beerMap = new HashMap<>();
+
+    BeerDTO beerDTO1 = BeerDTO.builder()
+        .id(UUID.randomUUID())
+        .version(1)
+        .beerName("Galaxy Cat")
+        .beerStyle(BeerStyle.PALE_ALE)
+        .upc("12356")
+        .price(new BigDecimal("12.99"))
+        .quantityOnHand(122)
+        .createdDate(LocalDateTime.now())
+        .updateDate(LocalDateTime.now())
+        .build();
+
+    BeerDTO beerDTO2 = BeerDTO.builder()
+        .id(UUID.randomUUID())
+        .version(1)
+        .beerName("Crank")
+        .beerStyle(BeerStyle.PALE_ALE)
+        .upc("12356222")
+        .price(new BigDecimal("11.99"))
+        .quantityOnHand(392)
+        .createdDate(LocalDateTime.now())
+        .updateDate(LocalDateTime.now())
+        .build();
+
+    BeerDTO beerDTO3 = BeerDTO.builder()
+        .id(UUID.randomUUID())
+        .version(1)
+        .beerName("Sunshine City")
+        .beerStyle(BeerStyle.IPA)
+        .upc("12356")
+        .price(new BigDecimal("13.99"))
+        .quantityOnHand(144)
+        .createdDate(LocalDateTime.now())
+        .updateDate(LocalDateTime.now())
+        .build();
+
+    beerMap.put(beerDTO1.getId(), beerDTO1);
+    beerMap.put(beerDTO2.getId(), beerDTO2);
+    beerMap.put(beerDTO3.getId(), beerDTO3);
+  }
 
   @Override
   public void deleteById(UUID beerId) {
-    beerRepository.deleteById(beerId);
+    beerMap.remove(beerId);
   }
 
   @Override
   public void updateBeerById(UUID beerId, BeerDTO beerDTO) {
-
-    Optional<Beer> existing = beerRepository.findById(beerId);
-
-    if (existing.isPresent()) {
-      existing.get().setBeerName(beerDTO.getBeerName());
-      existing.get().setPrice(beerDTO.getPrice());
-      existing.get().setUpc(beerDTO.getUpc());
-      existing.get().setQuantityOnHand(beerDTO.getQuantityOnHand());
-
-      beerRepository.save(existing.get());
-    }
+    BeerDTO existing = beerMap.get(beerId);
+    existing.setBeerName(beerDTO.getBeerName());
+    existing.setPrice(beerDTO.getPrice());
+    existing.setUpc(beerDTO.getUpc());
+    existing.setQuantityOnHand(beerDTO.getQuantityOnHand());
   }
 
   @Override
-  public List<BeerDTO> listBeers() {
-    return beerMapper.beersToBeerDtos(beerRepository.findAll());
+  public List<BeerDTO> listBeers(){
+    return new ArrayList<>(beerMap.values());
   }
 
   @Override
   public BeerDTO getBeerById(UUID id) {
 
     log.debug("Get Beer by Id - in service. Id: " + id.toString());
-    Optional<Beer> beer = beerRepository.findById(id);
 
-    return beer.map(beerMapper::beerToBeerDto).orElse(null);
+    return beerMap.get(id);
   }
 
   @Override
   public BeerDTO saveNewBeer(BeerDTO beerDTO) {
 
     BeerDTO savedBeerDTO = BeerDTO.builder()
-//        .id(UUID.randomUUID())
+        .id(UUID.randomUUID())
         .version(1)
         .createdDate(LocalDateTime.now())
         .updateDate(LocalDateTime.now())
@@ -72,7 +104,8 @@ public class BeerServiceImpl implements BeerService {
         .price(beerDTO.getPrice())
         .build();
 
-    Beer newBeer = beerRepository.save(beerMapper.beerDtoToBeer(savedBeerDTO));
-    return beerMapper.beerToBeerDto(newBeer);
+    beerMap.put(savedBeerDTO.getId(), savedBeerDTO);
+
+    return savedBeerDTO;
   }
 }

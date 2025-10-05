@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
-public class Datainitializer implements CommandLineRunner {
+public class DataInitializer implements CommandLineRunner {
 
 
   private final CustomerRepository customerRepository;
@@ -28,8 +28,6 @@ public class Datainitializer implements CommandLineRunner {
   private void initializeBeers() {
     if (beerRepository.count() == 0) {
       Beer beer1 = Beer.builder()
-
-          .version(1)
           .beerName("Galaxy Cat")
           .beerStyle(BeerStyle.PALE_ALE)
           .upc("12356")
@@ -40,8 +38,6 @@ public class Datainitializer implements CommandLineRunner {
           .build();
 
       Beer beer2 = Beer.builder()
-
-          .version(1)
           .beerName("Crank")
           .beerStyle(BeerStyle.PALE_ALE)
           .upc("12356222")
@@ -52,8 +48,6 @@ public class Datainitializer implements CommandLineRunner {
           .build();
 
       Beer beer3 = Beer.builder()
-
-          .version(1)
           .beerName("Sunshine City")
           .beerStyle(BeerStyle.IPA)
           .upc("12356")
