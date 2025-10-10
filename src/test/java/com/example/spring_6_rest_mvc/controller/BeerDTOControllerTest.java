@@ -19,6 +19,7 @@ import com.example.spring_6_rest_mvc.model.BeerDTO;
 import com.example.spring_6_rest_mvc.service.BeerService;
 import com.example.spring_6_rest_mvc.service.BeerServiceImpl;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -116,7 +117,7 @@ class BeerDTOControllerTest {
 
     BeerDTO testBeerDTO = beerServiceImpl.listBeers().get(0);
 
-    when(beerService.getBeerById(testBeerDTO.getId())).thenReturn(testBeerDTO);
+    when(beerService.getBeerById(testBeerDTO.getId())).thenReturn(Optional.of(testBeerDTO));
 
     mockMvc.perform(get(BEER_PATH + "/" + testBeerDTO.getId())
             .accept(MediaType.APPLICATION_JSON))
