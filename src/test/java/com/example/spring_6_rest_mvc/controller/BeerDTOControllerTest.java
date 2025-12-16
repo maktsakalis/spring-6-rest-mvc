@@ -65,6 +65,8 @@ class BeerDTOControllerTest {
 
     BeerDTO beerDTO = beerServiceImpl.listBeers().get(0);
 
+    when(beerService.updateBeerById(any(), any())).thenReturn(Optional.of(beerDTO));
+
     mockMvc.perform(put(BEER_PATH_ID, beerDTO.getId())
             .accept(MediaType.APPLICATION_JSON)
             .contentType(MediaType.APPLICATION_JSON)
@@ -131,6 +133,8 @@ class BeerDTOControllerTest {
   void testDeleteBeer() throws Exception {
 
     BeerDTO testBeerDTO = beerServiceImpl.listBeers().get(0);
+
+    when(beerService.deleteById(testBeerDTO.getId())).thenReturn(Boolean.TRUE);
 
     mockMvc.perform(delete(BEER_PATH + "/" + testBeerDTO.getId())
             .accept(MediaType.APPLICATION_JSON))

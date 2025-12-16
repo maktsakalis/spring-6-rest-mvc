@@ -1,6 +1,7 @@
 package com.example.spring_6_rest_mvc.service;
 
 import com.example.spring_6_rest_mvc.entities.Customer;
+import com.example.spring_6_rest_mvc.exception.NotFoundException;
 import com.example.spring_6_rest_mvc.mappers.CustomerMapper;
 import com.example.spring_6_rest_mvc.model.CustomerDTO;
 import com.example.spring_6_rest_mvc.repositories.CustomerRepository;
@@ -44,7 +45,7 @@ public class CustomerServiceJPA implements CustomerService{
   public CustomerDTO getCustomerById(UUID uuid) {
     Optional<Customer> customer = customerRepository.findById(uuid);
 
-    return customer.map(customerMapper::customerToCustomerDto).orElse(null);
+    return customer.map(customerMapper::customerToCustomerDto).orElseThrow(NotFoundException::new);
   }
 
   @Override

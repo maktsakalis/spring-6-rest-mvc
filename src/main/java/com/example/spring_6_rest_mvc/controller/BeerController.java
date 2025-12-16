@@ -1,5 +1,6 @@
 package com.example.spring_6_rest_mvc.controller;
 
+import com.example.spring_6_rest_mvc.exception.NotFoundException;
 import com.example.spring_6_rest_mvc.model.BeerDTO;
 import com.example.spring_6_rest_mvc.service.BeerService;
 import java.util.List;
@@ -28,21 +29,24 @@ public class BeerController {
   @DeleteMapping("{beerId}")
   public ResponseEntity deleteById(@PathVariable("beerId") UUID beerId){
 
-    beerService.deleteById(beerId);
-
+    if(!beerService.deleteById(beerId)){
+      throw new NotFoundException();
+    }
     return new ResponseEntity(HttpStatus.NO_CONTENT);
   }
 
   @PutMapping("{beerId}")
   public ResponseEntity updateById(@PathVariable("beerId")UUID beerId, @RequestBody BeerDTO beerDTO){
 
-    beerService.updateBeerById(beerId, beerDTO);
+    if (beerService.updateBeerById(beerId, beerDTO).isEmpty()){
+        throw new NotFoundException();
+    }
 
     return new ResponseEntity(HttpStatus.NO_CONTENT);
   }
 
   @PostMapping
-  public ResponseEntity handlePost(@RequestBody BeerDTO beerDTO){
+  public ResponseEntity saveNewBeer(@RequestBody BeerDTO beerDTO){
 
     BeerDTO savedBeerDTO = beerService.saveNewBeer(beerDTO);
 
@@ -63,7 +67,7 @@ public class BeerController {
 
     log.debug("Get Beer by Id - in controller");
 
-    return beerService.getBeerById(beerId).orElse(null);
+    return beerService.getBeerById(beerId).orElseThrow(NotFoundException::new);
   }
 
 }

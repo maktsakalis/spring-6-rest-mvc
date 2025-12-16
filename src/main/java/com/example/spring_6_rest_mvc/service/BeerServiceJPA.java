@@ -4,7 +4,6 @@ import com.example.spring_6_rest_mvc.entities.Beer;
 import com.example.spring_6_rest_mvc.mappers.BeerMapper;
 import com.example.spring_6_rest_mvc.model.BeerDTO;
 import com.example.spring_6_rest_mvc.repositories.BeerRepository;
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -23,12 +22,17 @@ public class BeerServiceJPA implements BeerService {
   private final BeerMapper beerMapper;
 
   @Override
-  public void deleteById(UUID beerId) {
-    beerRepository.deleteById(beerId);
+  public Boolean deleteById(UUID beerId) {
+
+    if(beerRepository.existsById(beerId)) {
+      beerRepository.deleteById(beerId);
+      return true;
+    }
+    return false;
   }
 
   @Override
-  public void updateBeerById(UUID beerId, BeerDTO beerDTO) {
+  public Optional<BeerDTO> updateBeerById(UUID beerId, BeerDTO beerDTO) {
 
     Optional<Beer> existing = beerRepository.findById(beerId);
 
@@ -39,7 +43,12 @@ public class BeerServiceJPA implements BeerService {
       existing.get().setQuantityOnHand(beerDTO.getQuantityOnHand());
 
       beerRepository.save(existing.get());
+
+      return Optional.ofNullable(beerMapper.beerToBeerDto(existing.get()));
     }
+
+    return Optional.empty();
+
   }
 
   @Override
@@ -60,19 +69,9 @@ public class BeerServiceJPA implements BeerService {
   @Override
   public BeerDTO saveNewBeer(BeerDTO beerDTO) {
 
-    BeerDTO savedBeerDTO = BeerDTO.builder()
-//        .id(UUID.randomUUID())
-        .version(1)
-        .createdDate(LocalDateTime.now())
-        .updateDate(LocalDateTime.now())
-        .beerName(beerDTO.getBeerName())
-        .beerStyle(beerDTO.getBeerStyle())
-        .quantityOnHand(beerDTO.getQuantityOnHand())
-        .upc(beerDTO.getUpc())
-        .price(beerDTO.getPrice())
-        .build();
+    beerDTO.setId(null);
 
-    Beer newBeer = beerRepository.save(beerMapper.beerDtoToBeer(savedBeerDTO));
+    Beer newBeer = beerRepository.save(beerMapper.beerDtoToBeer(beerDTO));
     return beerMapper.beerToBeerDto(newBeer);
   }
 }

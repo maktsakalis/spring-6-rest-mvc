@@ -64,17 +64,21 @@ public class BeerServiceImpl implements BeerService {
   }
 
   @Override
-  public void deleteById(UUID beerId) {
+  public Boolean deleteById(UUID beerId) {
     beerMap.remove(beerId);
+
+    return true;
   }
 
   @Override
-  public void updateBeerById(UUID beerId, BeerDTO beerDTO) {
+  public Optional<BeerDTO> updateBeerById(UUID beerId, BeerDTO beerDTO) {
     BeerDTO existing = beerMap.get(beerId);
     existing.setBeerName(beerDTO.getBeerName());
     existing.setPrice(beerDTO.getPrice());
     existing.setUpc(beerDTO.getUpc());
     existing.setQuantityOnHand(beerDTO.getQuantityOnHand());
+
+    return Optional.of(existing);
   }
 
   @Override
